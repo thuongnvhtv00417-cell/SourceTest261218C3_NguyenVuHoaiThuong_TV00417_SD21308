@@ -1,0 +1,22 @@
+package com.demo.selenium.tests.bikes;
+
+import com.demo.selenium.base.SeleniumBase;
+import com.demo.selenium.pages.LoginPage;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+/** TC_SE_06 - Truy cap /bikes khi chua dang nhap phai chuyen ve /login (BR-BIKE-01). */
+@DisplayName("TC_SE_06 - Truy cap /bikes khi chua dang nhap")
+class TC_SE_06_AccessBikesWithoutLoginTest extends SeleniumBase {
+
+    @Test
+    void anonymousUserIsRedirectedToLogin() {
+        driver().get(baseUrl + "/bikes");
+
+        LoginPage login = new LoginPage(driver());
+        login.waitForPath("/login");
+        assertEquals("/login", login.currentPath());
+    }
+}

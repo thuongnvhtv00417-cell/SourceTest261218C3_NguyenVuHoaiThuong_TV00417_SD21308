@@ -1,0 +1,35 @@
+package com.demo.selenium.tests.bikes;
+
+import com.demo.model.Bike;
+import com.demo.repository.DataStore;
+import com.demo.selenium.base.ScreenshotExtension;
+import com.demo.selenium.base.SeleniumBase;
+import com.demo.selenium.pages.BikesPage;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+/** TC_SE_08 - Sua dung ban ghi (BR-BIKE-07: form nap dung id, luu cap nhat dung ban ghi). */
+@DisplayName("TC_SE_08 - Sua xe cap nhat dung ban ghi")
+class TC_SE_08_EditBikeTest extends SeleniumBase {
+
+    @Test
+    void editUpdatesOnlyTheSelectedBike() {
+        loginAs("admin", "Admin123");
+        BikesPage bikes = new BikesPage(driver()).open(baseUrl);
+        int sizeBefore = DataStore.getInstance().findAllBikes().size();
+
+        String editedId = bikes.editFirstBike();
+        String newName = "Xe da sua " + uniqueSuffix();
+        bikes.setName(newName);
+        bikes.save();
+        ScreenshotExtension.capture(driver(), "TC_SE_08_after_edit");
+
+        Bike bike = DataStore.getInstance().findBikeById(Integer.parseInt(editedId));
+        assertEquals(newName, bike.getName(), "Dung xe duoc sua theo ten moi");
+        assertEquals(sizeBefore, DataStore.getInstance().findAllBikes().size(), "Khong duoc tao them xe");
+        assertTrue(bikes.bodyText().contains(newName), "Ten moi phai hien thi tren trang");
+    }
+}

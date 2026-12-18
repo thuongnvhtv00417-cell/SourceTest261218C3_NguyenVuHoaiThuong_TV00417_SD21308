@@ -1,0 +1,30 @@
+package com.demo.selenium.tests.bikes;
+
+import com.demo.service.BikeService;
+import com.demo.selenium.base.SeleniumBase;
+import com.demo.selenium.pages.BikesPage;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+/** TC_SE_10 - Tim kiem theo ten, khong phan biet hoa thuong (BR-BIKE-07). */
+@DisplayName("TC_SE_10 - Tim kiem xe theo tu khoa")
+class TC_SE_10_SearchBikeTest extends SeleniumBase {
+
+    @Test
+    void searchFindsMatchingBikeAndHidesOthers() {
+        String suffix = uniqueSuffix();
+        String code = uniqueBikeCode();
+        // Tao du lieu rieng bang service (cung JVM voi server), khong phu thuoc du lieu seed
+        new BikeService().create(code, "Xe Tim " + suffix, 15000, 90, "Tram Tim");
+
+        loginAs("admin", "Admin123");
+        BikesPage bikes = new BikesPage(driver()).open(baseUrl);
+
+        // Viet thuong de kiem tra khong phan biet hoa thuong
+        bikes.searchBy("tim " + suffix);
+        bikes.waitForText(code);
+
+        bikes.searchBy("zzz-khong-co-" + suffix);
+        bikes.waitForTextAbsent(code);
+    }
+}

@@ -1,0 +1,26 @@
+package com.demo.selenium.tests.login;
+
+import com.demo.selenium.base.ScreenshotExtension;
+import com.demo.selenium.base.SeleniumBase;
+import com.demo.selenium.pages.LoginPage;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+/** TC_SE_04 - Dang nhap sai mat khau (BR-AUTH-01, BR-AUTH-04 muc 2). */
+@DisplayName("TC_SE_04 - Dang nhap sai mat khau")
+class TC_SE_04_LoginWrongPasswordTest extends SeleniumBase {
+
+    @Test
+    void wrongPasswordShowsErrorAndStaysOnLogin() {
+        LoginPage login = new LoginPage(driver()).open(baseUrl);
+        login.submitLogin("admin", "Wrong123");
+        ScreenshotExtension.capture(driver(), "TC_SE_04_wrong_password");
+
+        assertEquals("/login", login.currentPath());
+        assertTrue(login.bodyText().contains("Tên đăng nhập hoặc mật khẩu không đúng"),
+                "Phai hien thi loi sai thong tin");
+    }
+}

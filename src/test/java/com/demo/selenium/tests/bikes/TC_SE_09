@@ -1,0 +1,30 @@
+package com.demo.selenium.tests.bikes;
+
+import com.demo.repository.DataStore;
+import com.demo.selenium.base.ScreenshotExtension;
+import com.demo.selenium.base.SeleniumBase;
+import com.demo.selenium.pages.BikesPage;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+
+/** TC_SE_09 - Xoa xe vua tao (xoa xe seed se khong dung ma cu co the trung du lieu mau). */
+@DisplayName("TC_SE_09 - Xoa xe")
+class TC_SE_09_DeleteBikeTest extends SeleniumBase {
+
+    @Test
+    void deletedBikeDisappearsFromTable() {
+        loginAs("admin", "Admin123");
+        String code = uniqueBikeCode();
+
+        BikesPage bikes = new BikesPage(driver()).open(baseUrl);
+        bikes.createBike(code, "Xe xoa " + uniqueSuffix(), "15000", "90", "Tram SE");
+        bikes.deleteBike(code);
+        ScreenshotExtension.capture(driver(), "TC_SE_09_after_delete");
+
+        assertNull(DataStore.getInstance().findBikeByCode(code), "Xe phai bi xoa khoi DataStore");
+        assertFalse(bikes.bodyText().contains(code), "Ma xe khong duoc hien thi sau khi xoa");
+    }
+}

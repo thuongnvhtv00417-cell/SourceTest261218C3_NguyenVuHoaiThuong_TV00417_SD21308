@@ -1,0 +1,24 @@
+package com.demo.selenium.tests.login;
+
+import com.demo.selenium.base.ScreenshotExtension;
+import com.demo.selenium.base.SeleniumBase;
+import com.demo.selenium.pages.LoginPage;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+/** TC_SE_03 - Dang nhap thanh cong (BR-AUTH-04 muc 2). */
+@DisplayName("TC_SE_03 - Dang nhap thanh cong bang admin")
+class TC_SE_03_LoginSuccessTest extends SeleniumBase {
+
+    @Test
+    void validLoginRedirectsToBikes() {
+        LoginPage login = new LoginPage(driver()).open(baseUrl);
+        login.submitLogin("admin", "Admin123");
+        login.waitForPath("/bikes");
+        ScreenshotExtension.capture(driver(), "TC_SE_03_after_login");
+
+        assertEquals("/bikes", login.currentPath());
+    }
+}

@@ -1,0 +1,25 @@
+package com.demo.selenium.tests.login;
+
+import com.demo.selenium.base.ScreenshotExtension;
+import com.demo.selenium.base.SeleniumBase;
+import com.demo.selenium.pages.LoginPage;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+/** TC_SE_05 - Dang nhap tai khoan bi khoa (BR-AUTH-01, BR-AUTH-04 muc 2). */
+@DisplayName("TC_SE_05 - Dang nhap tai khoan bi khoa 'locked'")
+class TC_SE_05_LoginLockedAccountTest extends SeleniumBase {
+
+    @Test
+    void lockedAccountShowsLockedMessage() {
+        LoginPage login = new LoginPage(driver()).open(baseUrl);
+        login.submitLogin("locked", "Locked123");
+        ScreenshotExtension.capture(driver(), "TC_SE_05_locked_account");
+
+        assertEquals("/login", login.currentPath());
+        assertTrue(login.bodyText().contains("bị khóa"), "Phai hien thi thong bao tai khoan bi khoa");
+    }
+}

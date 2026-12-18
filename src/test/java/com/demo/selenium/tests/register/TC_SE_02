@@ -1,0 +1,26 @@
+package com.demo.selenium.tests.register;
+
+import com.demo.selenium.base.ScreenshotExtension;
+import com.demo.selenium.base.SeleniumBase;
+import com.demo.selenium.pages.RegisterPage;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+/** TC_SE_02 - Dang ky voi username da ton tai (BR-AUTH-03.1). */
+@DisplayName("TC_SE_02 - Dang ky voi username 'admin' da ton tai")
+class TC_SE_02_RegisterDuplicateUsernameTest extends SeleniumBase {
+
+    @Test
+    void duplicateUsernameShowsErrorAndStaysOnRegister() {
+        RegisterPage register = new RegisterPage(driver()).open(baseUrl);
+        register.register("admin", "dup_" + uniqueSuffix() + "@evbike.vn", "Pass123", "Pass123");
+        ScreenshotExtension.capture(driver(), "TC_SE_02_duplicate_username");
+
+        assertEquals("/register", register.currentPath());
+        assertTrue(register.bodyText().contains("Tên đăng nhập đã tồn tại"),
+                "Phai hien thi loi trung username");
+    }
+}

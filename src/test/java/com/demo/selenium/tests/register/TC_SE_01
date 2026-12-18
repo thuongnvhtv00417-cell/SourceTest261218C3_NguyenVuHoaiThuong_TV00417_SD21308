@@ -1,0 +1,32 @@
+package com.demo.selenium.tests.register;
+
+import com.demo.repository.DataStore;
+import com.demo.selenium.base.ScreenshotExtension;
+import com.demo.selenium.base.SeleniumBase;
+import com.demo.selenium.pages.LoginPage;
+import com.demo.selenium.pages.RegisterPage;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+/** TC_SE_01 - Dang ky thanh cong (BR-AUTH-03, BR-AUTH-04 muc 4). */
+@DisplayName("TC_SE_01 - Dang ky thanh cong voi du lieu sinh theo timestamp")
+class TC_SE_01_RegisterSuccessTest extends SeleniumBase {
+
+    @Test
+    void registerNewAccountRedirectsToLoginWithFlag() {
+        String username = "se_" + uniqueSuffix();
+        String email = username + "@evbike.vn";
+
+        new RegisterPage(driver()).open(baseUrl).register(username, email, "Pass123", "Pass123");
+
+        LoginPage login = new LoginPage(driver());
+        login.waitForPath("/login");
+        ScreenshotExtension.capture(driver(), "TC_SE_01_after_register");
+
+        assertTrue(driver().getCurrentUrl().contains("registered=true"), "URL: " + driver().getCurrentUrl());
+        assertNotNull(DataStore.getInstance().findUserByUsername(username), "User phai duoc luu vao DataStore");
+    }
+}

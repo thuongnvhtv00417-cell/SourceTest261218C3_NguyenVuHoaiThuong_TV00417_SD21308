@@ -1,0 +1,32 @@
+package com.demo.selenium.tests.bikes;
+
+import com.demo.model.Bike;
+import com.demo.repository.DataStore;
+import com.demo.selenium.base.ScreenshotExtension;
+import com.demo.selenium.base.SeleniumBase;
+import com.demo.selenium.pages.BikesPage;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+/** TC_SE_07 - Them xe moi voi ma sinh theo timestamp (BR-BIKE-02..06). */
+@DisplayName("TC_SE_07 - Them xe moi bang admin")
+class TC_SE_07_CreateBikeTest extends SeleniumBase {
+
+    @Test
+    void newBikeAppearsInTable() {
+        loginAs("admin", "Admin123");
+        String code = uniqueBikeCode();
+        String name = "Xe SE " + uniqueSuffix();
+
+        BikesPage bikes = new BikesPage(driver()).open(baseUrl);
+        bikes.createBike(code, name, "15000", "90", "Tram SE");
+        ScreenshotExtension.capture(driver(), "TC_SE_07_after_create");
+
+        assertTrue(bikes.bodyText().contains(code), "Ma xe moi phai hien thi trong bang");
+        Bike saved = DataStore.getInstance().findBikeByCode(code);
+        assertNotNull(saved, "Xe phai duoc luu vao DataStore");
+    }
+}
